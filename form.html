@@ -1,0 +1,56 @@
+<html>
+    <head>
+        <style>
+        label{
+            display:inline-block;
+            width:80px;
+        }
+        </style>
+    </head>
+
+    <body>
+        <h1>Selamat Datang Mahasiswa<br>Departemen Sistem Informasi</h1>
+
+        <form id="formMahasiswa">
+            <label>Nama</label> :
+                <input type="text" name="nama"><br>
+            <label>NIM</label> :
+                <input type="number" name="nim"><br>
+            <label>Domisili</label> :
+                <input type="text" name="domisili"><br>
+            <input type="submit" value="Masuk">
+        </form>
+
+        <script>
+        document.getElementById("formMahasiswa")
+        .addEventListener("submit", async function(e){
+
+            e.preventDefault();
+
+            const formData = new FormData(this);
+
+            const data = {
+                nama: formData.get("nama"),
+                nim: formData.get("nim"),
+                domisili: formData.get("domisili")
+            };
+
+            const res = await fetch(
+                "http://localhost:3000/mahasiswa",
+                {
+                    method:"POST",
+                    headers:{
+                        "Content-Type":"application/json"
+                    },
+                    body: JSON.stringify(data)
+                }
+            );
+
+            const result = await res.json();
+
+            alert(result.message);
+        });
+        </script>
+
+    </body>
+</html>

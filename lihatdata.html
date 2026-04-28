@@ -1,0 +1,39 @@
+<h1>Data Departemen Sistem Informasi</h1>
+
+<button onclick="loadData()">Tampilkan Data</button>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>NIM</th>
+            <th>Nama</th>
+            <th>Domisili</th>
+        </tr>
+    </thead>
+    <tbody id="data"></tbody>
+</table>
+
+<a href="form.html">Kembali</a>
+
+<script>
+async function loadData(){
+
+    const res =
+        await fetch("http://localhost:3000/mahasiswa");
+
+    const data = await res.json();
+
+    let html="";
+
+    data.forEach(m=>{
+        html += `
+        <tr>
+        <td>${m.NIM}</td>
+        <td>${m.Nama}</td>
+        <td>${m.Domisili}</td>
+        </tr>`;
+    });
+
+    document.getElementById("data").innerHTML = html;
+}
+</script>
